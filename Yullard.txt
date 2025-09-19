@@ -1,0 +1,45 @@
+﻿
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP Chessboard</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        td {
+            width: 60px;
+            height: 60px;
+            text-align: center;
+        }
+        .white {
+            background-color: #f0d9b5; /* light square */
+        }
+        .black {
+            background-color: #b58863; /* dark square */
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Chessboard</h2>
+    <table border="1">
+        <?php
+        $rows = 8;
+        $cols = 8;
+
+        for ($row = 1; $row <= $rows; $row++) {
+            echo "<tr>";
+            for ($col = 1; $col <= $cols; $col++) {
+                // Alternate colors
+                $colorClass = (($row + $col) % 2 == 0) ? "white" : "black";
+                echo "<td class='$colorClass'></td>";
+            }
+            echo "</tr>";
+        }
+        ?>
+    </table>
+</body>
+</html>
